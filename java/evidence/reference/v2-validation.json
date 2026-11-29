@@ -1,0 +1,19 @@
+{
+  "release": "SS-JT-02O",
+  "new_identity_assertions": 13424184,
+  "v1_regression_assertions": 625684,
+  "observed_failures": 0,
+  "release_benchmarks": 5,
+  "release_verified_sorts": 60,
+  "benchmark_objects": 1000000,
+  "java_runtime": "21.0.12.1",
+  "java_target": 17,
+  "old_source_files_preserved": 6,
+  "limitations": [
+    "No JMH/forks or Java 17 runtime measurements",
+    "Random comparator remains slower than Arrays.sort",
+    "Numeric bounded mode slower than V1",
+    "No universal complexity improvement claimed",
+    "No separate autonomous agents; logical workstreams only"
+  ]
+}

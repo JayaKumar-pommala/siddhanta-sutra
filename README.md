@@ -33,7 +33,7 @@ Each research dossier contains Sanskrit textual foundations, translations, formu
 | [SS-04](SS-04.md) | Direct combinatorial rank retrieval | नष्ट + उद्दिष्ट + अङ्कपाश | Direct access to combinatorial search spaces | Mathematical specification; rank/unrank implementation and performance validation pending. |
 | [SS-05](SS-05.md) | Graph and shortest-path search | दिशा + प्रतिचक्र + बहुचक्र | BFS; DFS; Dijkstra; A* (with SS-09) | Mathematical specification; graph implementation and benchmarks deferred. |
 | [SS-06](SS-06.md) | Pattern and string search | लय + सममिति + वेध | Trie (with SS-08); KMP; Boyer–Moore; Rabin–Karp (with SS-03) | Mathematical specification; string-pattern implementation and benchmarks pending. String comparator sorting is a separate workload. |
-| [SS-07](SS-07.md) | Adaptive sorting | समन्वय + संक्षेप | All ten sorting algorithms; shared routes SS-08 and SS-09 | Primitive and stable-object sorting reference evidence available (SS-07U, SS-JT-01, JT-02O, JT-03O). Integration and performance acceptance gates remain open. |
+| [SS-07](SS-07.md) | Adaptive sorting | समन्वय + संक्षेप | All ten sorting algorithms; shared routes SS-08 and SS-09 | Primitive and stable-object sorting reference evidence available (SS-07U, SS-07-V1, SS-07-V2, SS-07-V3). Java source integration is complete; performance acceptance gates remain open. |
 | [SS-08](SS-08.md) | Multidimensional search and coordinate indexing | सर्वतोभद्र + शतपद | Balanced/unbalanced BST; trie; counting sort; external merge sort | Mathematical specification; dedicated multidimensional index and benchmarks pending. Regional and digit partitioning provide supporting reference evidence. |
 
 ## Scope freeze and dependencies
@@ -146,27 +146,27 @@ Complexity tables appear within each applicable research dossier; overlapping ma
 
 ## Java implementation crosswalk
 
-SS-01–SS-08 define mathematical research families. SS-JS and SS-JT identify Java search and sorting workstreams respectively. The following crosswalk specifies their relationship and supporting reference evidence.
+SS-01–SS-08 define language-independent mathematical research families. Implemented releases use `SS-<family>-V<version>` and language-native package names such as `ss07.v3`. Planned research tasks are distinguished from implemented releases. The following crosswalk specifies their mathematical scope and implementation status.
 
-| Java cycle | Mathematical combination | Primary family references | Workstream / reference evidence |
+| Release or research task | Mathematical combination | Primary family references | Workstream / reference evidence |
 |---|---|---|---|
-| SS-JS-01 | दृष्टि + वेध | SS-03 direct scan | Reference: scalar and optional vector scans |
-| SS-JS-02 | अभेद + सम्बन्ध | SS-02/03 invariant search | Planned |
-| SS-JS-03 | बहुचक्र + आवर्त | SS-03/08 partition | Java planned; C++ SS-03U reference |
-| SS-JS-04 | प्रतिचक्र + संक्षेप | SS-02/03 | Planned |
-| SS-JS-05 | लय + सममिति | SS-02/06 | Planned |
-| SS-JS-06 | गति + श्रेष्ठपथ | SS-09 | Planned |
-| SS-JS-07 | पूर्णसंयुक्तचक्र | SS-10 | Planned |
-| SS-JT-01 | अभेद + दृष्टि | SS-07 | Reference: primitive and object sorting |
-| SS-JT-02 | आवर्त + वेध | SS-07/08 | Dedicated cycle pending; supporting reference mechanisms available |
-| SS-JT-03 | सम्बन्ध + परिवर्तन | SS-07 | Dedicated cycle pending |
-| SS-JT-04 | लय + सममिति | SS-07 | Dedicated cycle pending |
-| SS-JT-05 | प्रतिचक्र + संक्षेप | SS-07 | Dedicated cycle pending |
-| SS-JT-06 | गति + श्रेष्ठपथ | SS-09 | Planned |
-| SS-JT-07 | पूर्णसंयुक्तचक्र | SS-10 | Planned |
-| SS-JT-02O | वस्तुचक्र, bounded stable object sorting | SS-07 | Reference: optional CompactObjectSort |
-| SS-JT-03O | सममिति + अभेद + प्रतिचक्र + संक्षेप | SS-07 | Reference: RegionalObjectSort; 14/14 final measured groups won |
-| SS-JT-04O | Further object optimization | SS-07 | Proposed |
+| SS-03-V1 | दृष्टि + वेध | SS-03 direct scan | Integrated: scalar and optional vector scans |
+| Search task 02 | अभेद + सम्बन्ध | SS-02/03 invariant search | Planned |
+| Search task 03 | बहुचक्र + आवर्त | SS-03/08 partition | Java planned; C++ SS-03U reference |
+| Search task 04 | प्रतिचक्र + संक्षेप | SS-02/03 | Planned |
+| Search task 05 | लय + सममिति | SS-02/06 | Planned |
+| Search task 06 | गति + श्रेष्ठपथ | SS-09 | Planned |
+| Search task 07 | पूर्णसंयुक्तचक्र | SS-10 | Planned |
+| SS-07-V1 | अभेद + दृष्टि | SS-07 | Integrated: primitive and object sorting |
+| Sorting task 02 | आवर्त + वेध | SS-07/08 | Dedicated cycle pending; supporting reference mechanisms available |
+| Sorting task 03 | सम्बन्ध + परिवर्तन | SS-07 | Dedicated cycle pending |
+| Sorting task 04 | लय + सममिति | SS-07 | Dedicated cycle pending |
+| Sorting task 05 | प्रतिचक्र + संक्षेप | SS-07 | Dedicated cycle pending |
+| Sorting task 06 | गति + श्रेष्ठपथ | SS-09 | Planned |
+| Sorting task 07 | पूर्णसंयुक्तचक्र | SS-10 | Planned |
+| SS-07-V2 | वस्तुचक्र, bounded stable object sorting | SS-07 | Integrated: `CompactSort` |
+| SS-07-V3 | सममिति + अभेद + प्रतिचक्र + संक्षेप | SS-07 | Integrated: four independent sorting profiles; historical 14/14 final measured groups won |
+| SS-07-V4 (proposed) | Further object optimization | SS-07 | Proposed |
 
 ## Acceptance gates (mandatory)
 
@@ -191,6 +191,6 @@ Each dossier includes relevant Devanagari verse/group/sūtra records, English tr
 
 ## Reference evidence and provenance
 
-The [algorithm mapping register](evidence/ORIGINAL_MAPPINGS.md), C++ prototypes, Java core research and JT-02O/JT-03O results provide supporting evidence. Each dossier links to its applicable sources, benchmark data and validation records. These records establish results for their documented workloads only; target-package implementation, independent reproducibility and production acceptance are assessed separately. Sanskrit textual evidence and derived computing procedures are explicitly distinguished. Exact historical chart passages remain pending verification. Evidence files are maintained in their original form with SHA-256 integrity records in [MANIFEST.csv](MANIFEST.csv).
+The [algorithm mapping register](evidence/ORIGINAL_MAPPINGS.md), C++ prototypes, Java core research and SS-07-V2/SS-07-V3 results provide supporting evidence. Each dossier links to its applicable sources, benchmark data and validation records. These records establish results for their documented workloads only; target-package implementation has been migrated and regression-tested; independent performance reproducibility and production acceptance are assessed separately. Sanskrit textual evidence and derived computing procedures are explicitly distinguished. Exact historical chart passages remain pending verification. Evidence files are maintained in their original form with SHA-256 integrity records in [MANIFEST.csv](MANIFEST.csv).
 
 For the input-domain review, see [review findings and verification scope](evidence/INPUT_DOMAIN_REVIEW.md).

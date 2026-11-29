@@ -1,0 +1,4 @@
+Note: src/bench/java/org/siddhanta/sutra/benchmarks/ObjectBenchV2.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+warning: using incubating module(s): jdk.incubator.vector
+1 warning

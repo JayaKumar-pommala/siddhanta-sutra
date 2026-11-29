@@ -1,0 +1,7 @@
+first -17: 1
+all -17: [1, 4]
+sorted keys: [-2147483648, -17, -17, 42, 71, 93]
+code 7 positions: [0, 2]
+stable code order: [Entry[code=-2, timestamp=99, payload=second], Entry[code=7, timestamp=30, payload=first], Entry[code=7, timestamp=20, payload=third]]
+timestamp order: [Entry[code=7, timestamp=20, payload=third], Entry[code=7, timestamp=30, payload=first], Entry[code=-2, timestamp=99, payload=second]]
+custom comparator: [Entry[code=7, timestamp=30, payload=first], Entry[code=-2, timestamp=99, payload=second], Entry[code=7, timestamp=20, payload=third]]

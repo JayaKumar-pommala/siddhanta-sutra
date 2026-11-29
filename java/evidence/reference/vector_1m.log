@@ -1,0 +1,3 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+vector checks=21672 lanes=16/8
+total comparisons=22062; observed failures=0; runtime=21.0.12.1

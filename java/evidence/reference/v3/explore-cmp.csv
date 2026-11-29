@@ -1,0 +1,4 @@
+category,type,n,workload,method,operations,median_ms,median_thread_alloc_bytes,runs_ns,runs_alloc_bytes
+sort,comparator,100000,random,Arrays_sort,1,23.524131,461536,42241519;23524131;22944179,461536;461536;461536
+sort,comparator,100000,random,V2,1,41.723260,131816,43150417;41723260;38170553,131816;131816;131816
+sort,comparator,100000,random,V3,1,28.462623,341704,57465178;28462623;20964359,341704;341704;341704

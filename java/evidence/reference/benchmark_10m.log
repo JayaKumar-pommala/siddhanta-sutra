@@ -1,0 +1,1 @@
+all n=10000000 rounds=3 checks=492 sink=7 java=21.0.12.1

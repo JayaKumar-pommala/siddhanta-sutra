@@ -1,0 +1,5 @@
+category,type,n,workload,method,operations,median_ms,median_thread_alloc_bytes,runs_ns,runs_alloc_bytes
+sort,object_comparator,1000000,sparse_disorder_0_1pct,Arrays_sort,1,73.833181,4000464,74224469;69036516;73833181,4000464;4000464;4000464
+sort,object_comparator,1000000,sparse_disorder_0_1pct,V1,1,1016.532402,2000016,1016532402;1296273882;939701116,2000016;2000016;2000016
+sort,object_comparator,1000000,sparse_disorder_0_1pct,V2_block,1,79.353545,96672,122528952;79353545;60853502,96672;96672;96672
+sort,object_comparator,1000000,sparse_disorder_0_1pct,V2_compare,1,61.341036,96672,73087157;60351334;61341036,96672;96672;96672

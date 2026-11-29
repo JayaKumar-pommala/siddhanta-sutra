@@ -1,0 +1,1 @@
+all n=100000 rounds=5 checks=3184 sink=99999 java=21.0.12.1

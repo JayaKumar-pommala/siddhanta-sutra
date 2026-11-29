@@ -1,0 +1,1 @@
+search n=1000000 rounds=5 checks=424 sink=6462739 java=21.0.12.1

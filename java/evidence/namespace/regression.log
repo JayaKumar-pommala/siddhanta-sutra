@@ -1,0 +1,6 @@
+Note: src/bench/java/org/siddhanta/sutra/benchmarks/ObjectBenchV2.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+{"search_assertions":185040,"primitive_sort_assertions":7806,"object_assertions":432838,"total_assertions":625684,"observed_failures":0}
+{"identity_assertions":13424184,"failures":0}
+{"identity_assertions":27456344,"sorts":1980,"failures":0}
+{"profile_identity_assertions":2489886,"sorts":112,"failures":0}
