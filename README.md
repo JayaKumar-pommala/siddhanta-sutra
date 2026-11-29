@@ -28,7 +28,7 @@ Each research dossier contains Sanskrit textual foundations, translations, formu
 | Cycle | Name | Mathematical combination | Algorithm coverage | Research status |
 |---|---|---|---|---|
 | [SS-01](SS-01.md) | Direct proportional search | त्रैराशिक + दृष्टि + अभेद | Binary search (shared with SS-02) | C++ proportional-search reference available. Java proportional-search implementation and validation pending. |
-| [SS-02](SS-02.md) | Formula-compressed search | प्रतिचक्र + लय + सम्बन्ध + संक्षेप | Binary search; hash lookup (with SS-03); balanced BST (with SS-08) | C++ arithmetic-block reference available. Java compressed ordered index pending. |
+| [SS-02](SS-02.md) | Formula-compressed search | प्रतिचक्र + लय + सम्बन्ध + संक्षेप | Binary search; hash lookup (with SS-03); balanced BST (with SS-08) | C++ arithmetic-block reference available. Java compressed ordered index and unsorted extension pending. |
 | [SS-03](SS-03.md) | Mathematical exclusion search | कुट्टक + वेध + आवर्त | Linear search; hash lookup (with SS-02); Rabin–Karp (with SS-06) | C++ regional-index and Java direct-scan reference evidence available. General congruence solver and Java regional index pending. |
 | [SS-04](SS-04.md) | Direct combinatorial rank retrieval | नष्ट + उद्दिष्ट + अङ्कपाश | Direct access to combinatorial search spaces | Mathematical specification; rank/unrank implementation and performance validation pending. |
 | [SS-05](SS-05.md) | Graph and shortest-path search | दिशा + प्रतिचक्र + बहुचक्र | BFS; DFS; Dijkstra; A* (with SS-09) | Mathematical specification; graph implementation and benchmarks deferred. |
@@ -38,7 +38,49 @@ Each research dossier contains Sanskrit textual foundations, translations, formu
 
 ## Scope freeze and dependencies
 
-Phase 1A is core Java `int[]`, `long[]`, arbitrary `T[]` search/sort (no domain-specific object type). Prioritize SS-03 direct/unsorted and SS-07 primitive/stable comparator sorting; SS-01/02 support sorted or certified representations. Phase 1B List, Set, Map, Queue, Deque and custom collections follow core validation. Phase 1C parallel/concurrent. Phase 2 relational databases, Phase 3 distributed processing. Graph, string, combinatorial and multidimensional algorithms are specified for subsequent research. External sorting is deferred. Target package: `org.siddhanta.sutra`. Reference source artifacts retain their own package names.
+Phase 1A is core Java `int[]`, `long[]`, arbitrary `T[]` search/sort (no domain-specific object type). Prioritize SS-03 direct/unsorted and SS-07 primitive/stable comparator sorting; SS-01 is an ordered specialization and SS-02 investigates both unsorted indexing and certified compressed representations. Phase 1B List, Set, Map, Queue, Deque and custom collections follow core validation. Phase 1C parallel/concurrent. Phase 2 relational databases, Phase 3 distributed processing. Graph, string, combinatorial and multidimensional algorithms are specified for subsequent research. External sorting is deferred. Target package: `org.siddhanta.sutra`. Reference source artifacts retain their own package names.
+
+**Input policy:** Random, unsorted signed keys and arbitrary objects are the primary workloads for general search and sorting. Equality and original-position queries must not require sorting the source. Ordered lower-bound and progression-compressed retrieval remain specialized contracts. Optional indexes must count construction time and persistent storage; sorted or progression-friendly examples are secondary, not representative of general random input. See [SS-02 unsorted extension](SS-02.md) and [SS-03 direct search](SS-03.md).
+
+### Input contracts and acceptance matrix
+
+Sorting is an output operation; sorted input is not a general search prerequisite. Use arbitrary encounter order for equality lookup, index ingestion and sorting. An ordered view is a separate optional representation, with construction and original-position mapping charged explicitly. No input sorting is permitted merely to make a general equality query applicable to SS-01 or SS-02.
+
+| Family | Primary input | When ordered data is appropriate |
+|---|---|---|
+| SS-01 | Certified ordered view for proportional lower bound; arbitrary source routed elsewhere | Required for the ordered algorithm only |
+| SS-02 | Arbitrary unsorted source; optional lossless compression and original-position postings | Certified ordered arithmetic blocks for specialized queries |
+| SS-03 | Arbitrary random signed primitive arrays and custom objects | Optional internal heavy-bucket directory; original input stays unchanged |
+| SS-04 | Unordered inventory with explicitly defined arrangement order | Canonical enumeration order, not sorting the original data |
+| SS-05 | Arbitrarily ordered graph edges/adjacency | Priority queues and layers are internal structures |
+| SS-06 | Arbitrary text/pattern sequences and unordered dictionary keys | Character sequence order is intrinsic; never sort text |
+| SS-07 | Random unsorted primitive arrays and arbitrary objects | Ordered, reverse and sparse disorder are secondary controls |
+| SS-08 | Arbitrary unordered records, keys and coordinate points | Internal ordered directory/postings, with build/storage cost |
+
+### Reproducible illustrative fixture
+
+Generated with Python `random.Random(20261128)` and 24 inclusive uniform integer draws from -1000 to 1000. Positions 8 and 19 are then set to the value at position 2 to exercise duplicates. This small fixture is for correctness illustration only, not a performance sample. The primary random benchmark must also include an unmodified full-width random stream.
+
+```java
+int[] A = {
+    -57, -766, 503, 813, 597, -805,
+    -971, 310, 503, -201, -263, 911,
+    123, 769, 427, -884, -524, 524,
+    -266, 503, 319, 815, 13, -612
+};
+```
+
+| Query | First index | Last index | All original indices |
+|---:|---:|---:|---|
+| 503 | 2 | 19 | 2, 8, 19 |
+| -971 | 6 | 6 | 6 |
+| 911 | 11 | 11 | 11 |
+| 500 | -1 | -1 | None |
+| 1200 | -1 | -1 | None |
+
+### Benchmark design for general random data
+
+Use at least five independent fixed seeds per workload and paired identical arrays across implementations. Test 1K, 100K, 1M, 10M and 100M where resources allow. Separate full-width signed random, high-cardinality random, deliberately injected duplicates, clustered, skewed and adversarial distributions. Ordered, descending, exact progression and nearly ordered cases are secondary controls. For lookup, sample hits at early/middle/late positions, absent keys *inside* the occupied range and outside it; certify absence independently. Use matched first/last/all/membership semantics and preserve original order. Report per-query and batch latency, build/update costs, result allocation, scratch allocation, peak live memory and total lifecycle cost. For sort, verify multiset and stable identity order against actual Java APIs. No speed or space improvement is accepted from a favorable example alone.
 
 ### SS-09 — गति + श्रेष्ठपथ (shared planner)
 
@@ -150,3 +192,5 @@ Each dossier includes relevant Devanagari verse/group/sūtra records, English tr
 ## Reference evidence and provenance
 
 The [algorithm mapping register](evidence/ORIGINAL_MAPPINGS.md), C++ prototypes, Java core research and JT-02O/JT-03O results provide supporting evidence. Each dossier links to its applicable sources, benchmark data and validation records. These records establish results for their documented workloads only; target-package implementation, independent reproducibility and production acceptance are assessed separately. Sanskrit textual evidence and derived computing procedures are explicitly distinguished. Exact historical chart passages remain pending verification. Evidence files are maintained in their original form with SHA-256 integrity records in [MANIFEST.csv](MANIFEST.csv).
+
+For the input-domain review, see [review findings and verification scope](evidence/INPUT_DOMAIN_REVIEW.md).
