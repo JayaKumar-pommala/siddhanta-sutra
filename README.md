@@ -23,7 +23,7 @@ siddhanta-sutra/shared/dossiers/
 
 Each research dossier contains Sanskrit textual foundations, translations, formulas, derivations, worked examples, algorithm specifications, complexity analysis, reference evidence and acceptance criteria.
 
-## Cycle register
+## Research cycle register
 
 | Cycle | Name | Mathematical combination | Algorithm coverage | Research status |
 |---|---|---|---|---|
@@ -44,9 +44,28 @@ Phase 1A is core Java `int[]`, `long[]`, arbitrary `T[]` search/sort (no domain-
 
 Select a **valid** strategy according to lifecycle cost:
 
-$$T_{total}=T_{build}+Q T_{lookup}+U T_{update}+T_{sort}+T_{IO},\quad M_{peak}\le M_{budget}.$$
+$$
+T_{total}=T_{build}+Q T_{lookup}+U T_{update}+T_{sort}+T_{IO},\quad M_{peak}\le M_{budget}.
+$$
 
-Q = queries, U = updates (not numerical key span in this formula). Candidate selection based on data distribution, estimated occupancy, ordered runs, variable bits, comparator class count, repeated query frequency and memory. Sampling proposes only; verify any exact condition before excluding a region. Account for analysis and fallback. For two indexes A/B with build costs C_A,C_B and per-query latencies t_A,t_B, break-even Q=(C_B−C_A)/(t_A−t_B) when denominator nonzero and positive Q in scope. E.g. archived random 10M SS-03U build 266.669 ms vs flat hash 611.815 ms; 100K lookups 10.0703 vs 6.14892 ms gives ~8.8M queries. Illustrative projection from reference measurements; assumes no rebuilds or updates and fixed rates. Reference sort and dense-route switches illustrate local strategy selection. A general unified planner remains a research objective. Applicable comparison algorithms include A*, Introsort and Bucket sort.
+Q = queries, U = updates (not numerical key span in this formula). Candidate selection based on data distribution, estimated occupancy, ordered runs, variable bits, comparator class count, repeated query frequency and memory. Sampling proposes only; verify any exact condition before excluding a region. Account for analysis and fallback. For two indexes A/B with build costs C_A,C_B and per-query latencies t_A,t_B, break-even Q=(C_B−C_A)/(t_A−t_B) when denominator nonzero and positive Q in scope. 
+
+#### Worked example — Index break-even point
+
+Reference workload: 10 million random keys.
+
+| Measurement | SS-03U | Flat hash |
+|---|---:|---:|
+| Build time (ms) | 266.669 | 611.815 |
+| 100,000 lookups (ms) | 10.0703 | 6.14892 |
+
+$$
+Q=\frac{611.815-266.669}{(10.0703-6.14892)/100000}\approx 8.8\times 10^6
+$$
+
+This is an illustrative projection from reference measurements, assuming no rebuilds or updates and fixed rates.
+
+ Reference sort and dense-route switches illustrate local strategy selection. A general unified planner remains a research objective. Applicable comparison algorithms include A*, Introsort and Bucket sort.
 
 ### SS-10 — पूर्णसंयुक्तचक्र (shared integration)
 
